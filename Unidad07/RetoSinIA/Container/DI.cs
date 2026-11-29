@@ -1,25 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Application.UseCases;
+﻿using Application.Interfaces.Clientes;
+using Application.Interfaces.Habitaciones;
+using Application.Interfaces.Reservas;
+using Application.UseCases.ClientesUseCases;
+using Application.UseCases.HabitacionesUseCases;
+using Application.UseCases.ReservasUseCases;
 using Data.Repositories;
 using Domain.Interfaces.Repositories;
-using Domain.Interfaces.UseCases;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Container
 {
+    /// <summary>
+    /// Configura las dependencias de acceso a datos y casos de uso del proyecto.
+    /// </summary>
     public static class DI
     {
-        //Conecta las interfaces de Domain con sus implementaciones enData y Application
-        //Método de configuración que se llamará desde Program.cs para registrar los servicios en el contenedor de inyección de dependencias
+        /// <summary>Registra repositorios y casos de uso para que puedan ser inyectados por MVC.</summary>
         public static IServiceCollection AddContainer(this IServiceCollection services, IConfiguration configuration)
         {
-            //Cada vez que una clase pida IRepositoryReserva, se le proporcionará una instancia de RepositoryReserva
-            services.AddScoped<IRepositoryReserva, RepositoryReserva>();
-            //Cada vez que una clase pida IUseCaseReservar, se le proporcionará una instancia de UseCaseReserva
-            services.AddScoped<IUseCaseReservar, UseCaseReserva>();
+            services.AddScoped<IRepositorioReservas, RepositorioReservas>();
+            services.AddScoped<IRepositorioClientes, RepositorioClientes>();
+            services.AddScoped<IRepositorioTipoHabitacion, RepositorioTipoHabitacion>();
+
+            services.AddScoped<IGetReservasCompleto, GetReservasCompleto>();
+            services.AddScoped<IGetReservaPorId, GetReservaPorId>();
+            services.AddScoped<IActualizarReservar, ActualizarReservar>();
+            services.AddScoped<IGetReservaConNombreClienteDTO, GetReservaConNombreClienteDTO>();
+            services.AddScoped<IGetReservaConNombreClienteDTOPorId, GetReservaConNombreClienteDTOPorId>();
+            services.AddScoped<IReservaConListaTipoHabitacionesDTO, ReservaConListaTipoHabitacionesDTOUseCase>();
+            services.AddScoped<IGetHabitacionesCompleto, GetHabitacionesCompleto>();
+            services.AddScoped<IGetHabitacionPorId, GetHabitacionPorId>();
+            services.AddScoped<IGetClientePorId, GetClientePorId>();
+
             return services;
         }
     }

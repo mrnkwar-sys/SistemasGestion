@@ -1,0 +1,46 @@
+@model Application.Dtos.ReservaConListaTipoHabitacionesDTO
+
+<h2>Editar reserva #@Model.IdReserva</h2>
+
+<form asp-controller="Reservas" asp-action="Editar" method="post">
+	@Html.AntiForgeryToken()
+	<input type="hidden" asp-for="IdReserva" />
+
+	<div class="mb-3">
+		<label>Nombre:</label>
+		<input asp-for="NombreCliente" class="form-control" />
+	</div>
+
+	<div class="mb-3">
+		<label>Apellidos:</label>
+		<input asp-for="ApellidoCliente" class="form-control" />
+	</div>
+
+	<div class="mb-3">
+		<label>Número de noches:</label>
+		<input asp-for="NumeroNoches" type="number" min="1" class="form-control" />
+	</div>
+
+	<div class="mb-3">
+		<label>Tipo de habitación:</label>
+		<select asp-for="IdTipoHabitacion" class="form-control">
+			@foreach (var tipo in Model.ListaHabitaciones)
+			{
+				<option value="@tipo.Id">@tipo.Tipo</option>
+			}
+		</select>
+	</div>
+
+	<div class="mb-3">
+		<label>Estado:</label>
+		<select asp-for="EstadoReserva" class="form-control">
+			<option value="Confirmada">Confirmada</option>
+			<option value="Pendiente">Pendiente</option>
+		</select>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+<br />
+<a asp-controller="Reservas" asp-action="Index">Volver al listado</a>

@@ -1,0 +1,32 @@
+@model Application.Dtos.ReservaConNombreClienteDTO[]
+
+<h2>Gestión de Reservas</h2>
+<p><strong>Fecha:</strong> @ViewBag.FechaActual</p>
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Cliente</th>
+			<th>Noches</th>
+			<th>Tipo de habitación</th>
+			<th>Estado</th>
+			<th>Detalles</th>
+			<th>Editar</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var reserva in Model)
+		{
+			<tr>
+				<td>@reserva.IdReserva</td>
+				<td>@reserva.NombreCliente @reserva.ApellidoCliente</td>
+				<td>@reserva.NumeroNoches</td>
+				<td>@reserva.TipoHabitacion</td>
+				<td>@reserva.EstadoReserva</td>
+				<td><a asp-controller="Reservas" asp-action="Detalles" asp-route-id="@reserva.IdReserva">Detalles</a></td>
+				<td><a asp-controller="Reservas" asp-action="Editar" asp-route-id="@reserva.IdReserva">Editar</a></td>
+			</tr>
+		}
+	</tbody>
+</table>

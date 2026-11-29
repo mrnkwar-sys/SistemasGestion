@@ -1,0 +1,14 @@
+@model Application.Dtos.ReservaConNombreClienteDTO
+
+<h2>Detalles de la reserva #@Model.IdReserva</h2>
+
+<div>
+	<p><strong>ID:</strong> @Model.IdReserva</p>
+	<p><strong>Nombre:</strong> @Model.NombreCliente</p>
+	<p><strong>Apellido:</strong> @Model.ApellidoCliente</p>
+	<p><strong>Número de noches:</strong> @Model.NumeroNoches</p>
+	<p><strong>Tipo de habitación:</strong> @Model.TipoHabitacion</p>
+	<p><strong>Estado:</strong> @Model.EstadoReserva</p>
+</div>
+
+<a asp-controller="Reservas" asp-action="Index">Volver al listado</a>
