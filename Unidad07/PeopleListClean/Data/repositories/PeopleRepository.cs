@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Domain.Entities;
+using Domain.Interfaces;
+
+namespace Data.repositories
+{
+    public class PeopleRepository : IPeopleRepository
+    {
+        /// <summary>
+        /// Función que nos devuelve un listado de todas las personas
+        /// pre: none
+        /// post: el listado contiene 10 personas inventadas
+        /// </summary>
+        /// <returns>Listado de personas</returns>
+        public List<Persona> getPeopleListRep()
+        {
+            // Simula datos de una base de datos o una API
+            return new List<Persona>
+           {
+                new Persona(1, "Juan", "Pérez Gómez", new DateTime(1985, 3, 12), "Calle Mayor 10, Madrid", "600123456"),
+                new Persona(2, "Ana", "García López", new DateTime(1990, 7, 24), "Av. Diagonal 250, Barcelona", "611223344"),
+                new Persona(3, "Carlos", "Ruiz Fernández", new DateTime(1978, 1, 8), "Calle Colón 45, Valencia", "622334455"),
+                new Persona(4, "Lucía", "Martínez Torres", new DateTime(1995, 5, 15), "Gran Vía 100, Madrid", "633445566"),
+                new Persona(5, "Miguel", "Sánchez Ortega", new DateTime(1982, 11, 3), "Paseo del Prado 22, Madrid", "644556677"),
+                new Persona(6, "Elena", "Morales Díaz", new DateTime(1998, 9, 29), "Calle Serrano 75, Madrid", "655667788"),
+                new Persona(7, "Pedro", "Navarro Gómez", new DateTime(1987, 6, 18), "Calle Real 12, Sevilla", "666778899"),
+                new Persona(8, "Sara", "Hernández Castro", new DateTime(1993, 12, 5), "Av. Libertad 8, Bilbao", "677889900"),
+                new Persona(9, "David", "López Cano", new DateTime(1975, 4, 27), "Calle Nueva 33, Málaga", "688990011"),
+                new Persona(10, "Laura", "Jiménez Martín", new DateTime(1999, 2, 10), "Plaza España 4, Zaragoza", "699001122")
+            };
+        }
+
+    }
+}
