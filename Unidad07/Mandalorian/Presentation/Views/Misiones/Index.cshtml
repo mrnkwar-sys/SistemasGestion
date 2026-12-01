@@ -1,0 +1,40 @@
+@model Application.DTOs.MisionesDTO
+
+<h2>Tus misiones</h2>
+
+@if (Model.EsDescanso)
+{
+	<p class="alert alert-info">@Model.MensajeDescanso</p>
+}
+else
+{
+	<form asp-controller="Misiones" asp-action="Index" method="post">
+		@Html.AntiForgeryToken()
+		<label for="misionSeleccionadaId">Selecciona una misión</label>
+		<select name="misionSeleccionadaId" id="misionSeleccionadaId" class="form-select">
+			<option value="">-- Elige una misión --</option>
+			@foreach (var mision in Model.ListadoMisiones)
+			{
+				if (Model.MisionSeleccionadaId == mision.Id)
+				{
+					<option value="@mision.Id" selected>@mision.Titulo</option>
+				}
+				else
+				{
+					<option value="@mision.Id">@mision.Titulo</option>
+				}
+			}
+		</select>
+		<button type="submit" class="btn btn-primary mt-2">Ver detalles</button>
+	</form>
+
+	@if (Model.MisionSeleccionada is not null)
+	{
+		<hr />
+		<section aria-labelledby="mision-seleccionada">
+			<h3 id="mision-seleccionada">@Model.MisionSeleccionada.Titulo</h3>
+			<p>@Model.MisionSeleccionada.Descripcion</p>
+			<p><strong>Recompensa:</strong> @Model.MisionSeleccionada.Recompensa créditos</p>
+		</section>
+	}
+}
