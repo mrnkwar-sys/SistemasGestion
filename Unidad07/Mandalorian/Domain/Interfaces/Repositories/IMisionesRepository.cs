@@ -2,7 +2,6 @@ using Domain.Entities;
 
 namespace Domain.Interfaces.Repositories
 {
-    /// <summary>Define el acceso a las misiones.</summary>
     public interface IMisionesRepository
     {
         /// <summary>Devuelve todas las misiones disponibles.</summary>

@@ -13,7 +13,7 @@ namespace Data.DataSources
             new Mision(4, "Renacuajos", "Debes llevar a una Dama Rana y sus huevos de Tatooine a la luna del estuario Trask, donde su esposo fertilizará los huevos.", 500)
         ];
 
-        /// <summary>Devuelve una copia de la lista para evitar modificaciones externas del almacenamiento.</summary>
+        /// <summary>Devuelve una copia de la lista para evitar modificaciones externas.</summary>
         public List<Mision> GetMisiones() => _listaMisiones.ToList();
     }
 }

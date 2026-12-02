@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Interfaces.Misiones;
 using Domain.Interfaces.Repositories;
+using Domain.Entities;
 
 namespace Application.UseCases.MisionesUseCases
 {
@@ -21,7 +22,7 @@ namespace Application.UseCases.MisionesUseCases
             if (DateTime.Now.Hour < 8)
             {
                 return new MisionesDTO(
-                    new List<Domain.Entities.Mision>(),
+                    new List<Mision>(),
                     id,
                     null,
                     true,
@@ -29,9 +30,7 @@ namespace Application.UseCases.MisionesUseCases
             }
 
             var listadoMisiones = _repositorio.GetMisiones();
-            var misionSeleccionada = id.HasValue
-                ? _repositorio.GetMisionPorId(id.Value)
-                : null;
+            var misionSeleccionada = id.HasValue ? _repositorio.GetMisionPorId(id.Value) : null;
 
             return new MisionesDTO(listadoMisiones, id, misionSeleccionada, false, string.Empty);
         }

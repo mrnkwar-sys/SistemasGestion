@@ -8,7 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Container
 {
-    /// <summary>Registra las dependencias de datos y aplicación en el contenedor de servicios.</summary>
     public static class DI
     {
         /// <summary>Configura el origen de datos, el repositorio y el caso de uso de misiones.</summary>
