@@ -38,12 +38,12 @@ DATA/
     Repositories/
         RepositoryGrupos implements IRepositoryGrupos
         //Se le inyecta IDataSourceGrupos
-            - GrupoDatSource _dataSourceGrupos
+            - IDataSourceGrupos _dataSourceGrupos
             + getAllGrupos() : Grupo[]
 
         RepositoryDepartamentos implements IRepositoryDepartamento
         //Se le inyecta IDataSourceDepartamentos
-            - DepartamentoDataSource _dataSourceDepartamentos
+            - IDataSourceDepartamentos _dataSourceDepartamentos
             + getAllDepartamentos() : Departamento[]
     
     Interfaces/
@@ -71,29 +71,51 @@ APPLICATION/
             + String NombreCompleto (get)
             + String NombreSector (get)
             + String Descripcion (get)
+
     Interfaces/
-        IUseCaseBuscarNombreSector
-            + execute(int idSector = 0) : ConfirmarIncidenciaDTO
+        IUseCaseConfirmarIncidencia
+            + execute(ComunicarIncidenciaDTO dto) : ConfirmarIncidenciaDTO
         
         IUseCaseGetComunicarIncidenciaDTO
-            + execute() : ComunicarIncidenciaDTO
+            + execute(ComunicarIncidenciaDTO? dto) : ComunicarIncidenciaDTO
 
     UseCases/
-        UseCaseBuscarNombreSector implements IUseCaseBuscarNombreSector
+        UseCaseConfirmarIncidencia implements IUseCaseConfirmarIncidencia
         //Se le inyecta IRepositoryGrupos, IRepositoryDepartamentos
-            - RepositoryGrupos _repositoryGrupos
-            - RepositoryDepartamentos _repositoryDepartamentos
-            + execute(int idSector = 0) : ConfirmarIncidenciaDTO
+            - IRepositoryGrupos _repositoryGrupos
+            - IRepositoryDepartamentos _repositoryDepartamentos
+            + execute(ComunicarIncidenciaDTO dto) : ConfirmarIncidenciaDTO
+            //Mira dto.TipoUsuario y dto.SectorSeleccionadoId para buscar el nombre del grupo/departamento
+            //Coge los demas datos del dto
+            //Construye y devuelve un ConfirmarIncidenciaDTO con todos los textos listos
         
         UseCaseGetComunicarIncidenciaDTO implements IUseCaseGetComunicarIncidenciaDTO
         //Se le inyecta IRepositoryGrupos, IRepositoryDepartamentos
-            - RepositoryGrupos _repositoryGrupos
-            - RepositoryDepartamentos _repositoryDepartamentos
-            + execute() : ComunicarIncidenciaDTO
-            //Rellena listaGrupos/listaDepartamentos segun el tipoUsuario seleccionado
+            - IRepositoryGrupos _repositoryGrupos
+            - IRepositoryDepartamentos _repositoryDepartamentos
+            + execute(ComunicarIncidenciaDTO? dto) : ComunicarIncidenciaDTO
+            //Necesita recibir el DTO para saber el tipoUsuario seleccionado
+            //Si dto es null (primera carga), crea uno nuevo vacio
+            //Si dto.TipoUsuario == "Alumno", rellena dto.ListaGrupos
+            //Si es igual a "Profesor", rellena dto.ListaDepartamentos
+            //Devuelve el ComunicarIncidenciaDTO con la lista cargada
 
 PRESENTATION/
     Controllers/
         HomeController
-        //Se le inyecta 
+        //Se le inyecta IUseCaseConfirmarIncidencia, IUseCaseGetComunicarIncidenciaDTO
+            [HttpGet]
+            + IActionResult Index() : View(dto)
+            //Llama a UseCaseGetComunicarIncidenciaDTO.execute()
+
+            [HttpPost]
+            + IActionResult Index(ComunicarIncidenciaDTO dto) : View(dto)
+            //Llama a UseCaseGetComunicarIncidenciaDTO.execute(dto) para cargar el desplegable
+
+            [HttpPost]
+            + IActionResult Confirmacion(ComunicarIncidenciaDTO dto) : View(confirmacionDTO)
+            //Llama a UseCaseConfirmarIncidencia.execute(dto) para obtener ConfirmarIncidenciaDTO
+
     Views/
+        Index.cshtml
+        Confirmacion.cshtml
