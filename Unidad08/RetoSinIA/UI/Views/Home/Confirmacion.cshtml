@@ -1,0 +1,17 @@
+﻿@model Application.Dtos.ConfirmarIncidenciaDTO;
+
+<h1>Confirmación Incidencia</h1>
+
+<p><strong>Nombre del Emisor: </strong>@Model.NombreCompletoEmisor</p>
+
+<p><strong>Tipo de Usuario: </strong>@Model.TipoUsuario</p>
+
+@if (Model.TipoUsuario == "Profesor")
+{
+	<p><strong>Departamento: </strong>@Model.NombreSector</p>
+} else if (Model.TipoUsuario == "Alumno")
+{
+	<p><strong>Grupo: </strong>@Model.NombreSector</p>
+}
+
+<p><strong>Descripción de la incidencia: </strong>@Model.DescripcionIncidencia</p>

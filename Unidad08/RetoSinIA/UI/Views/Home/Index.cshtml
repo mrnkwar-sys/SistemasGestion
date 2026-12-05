@@ -1,0 +1,46 @@
+﻿@model Application.Dtos.ComunicarIncidenciaDTO;
+
+<h1>Registro de Incidencias</h1>
+
+<form asp-controller="HomeController" asp-action="Index" method="post">
+	<div>
+		<input type="radio" asp-for="TipoUsuario" value="Profesor" id="rbProfesor"/>
+		<label for="rbProfesor">Profesor</label>
+
+		<input type="radio" asp-for="TipoUsuario" value="Alumno" id="rbAlumno" />
+		<label for="rbAlumno">Alumno</label>
+
+		<button type="submit" asp-action="Index">Cargar Opciones</button>
+	</div>
+
+	@if (Model.ListaGrupos != null)
+		{
+			<label asp-for="SectorSeleccionado">Grupo</label>
+			<select asp-for="SectorSeleccionado" asp-items="@(new SelectList(Model.ListaGrupos, "Id", "Nombre"))">
+				<option value="">--Selecciona Grupo--</option>
+			</select>
+		} else if (Model.ListaDepartamentos != null)
+		{
+			<label asp-for="SectorSeleccionado">Departamento</label>
+			<select asp-for="SectorSeleccionado" asp-items="@(new SelectList(Model.ListaDepartamentos, "Id", "Nombre"))">
+				<option value="">-- Selecciona Departamento --</option>
+			</select>
+		}
+
+	<div>
+		<label asp-for="NombreEmisor">Nombre</label>
+		<input asp-for="NombreEmisor"/>
+	</div>
+
+	<div>
+		<label asp-for="ApellidosEmisor">Apellidos</label>
+		<input asp-for="ApellidosEmisor" />
+	</div>
+
+	<div>
+		<label asp-for="DescripcionIncidencia">Descripción</label>
+		<input asp-for="DescripcionIncidencia"/>
+	</div>
+
+	<button type="submit" asp-action="Confirmacion">Enviar</button>
+	</form>
